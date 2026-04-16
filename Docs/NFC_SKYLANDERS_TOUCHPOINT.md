@@ -15,7 +15,7 @@ Avoid framing this as:
 - decrypting proprietary save payloads
 - cloning tags
 - bypassing security
-- redistributing copyrighted figure/game data
+- redistributing copyrighted game data
 
 ## Practical architecture
 
@@ -61,6 +61,24 @@ Possible later, but more annoying.
 
 Use this only when you want direct in-engine hardware integration. Early on it is slower to build and harder to debug than an external bridge.
 
+## Preexisting Skylanders figure handling
+
+For existing figures, keep the prototype flow simple:
+- read the NFC tag UID or another stable readable identifier
+- normalize it to a local `FigureId`
+- map it to your own original Elementals hero definition
+
+Example local mapping:
+
+```json
+{
+  "skylander_uid_04A1B2C3D4E5F6": "hero_fire_vanguard",
+  "skylander_uid_04998877665544": "hero_air_runner"
+}
+```
+
+That means the toy acts as a summon token, not a source of copyrighted gameplay data.
+
 ## Hardware notes
 
 Typical USB NFC readers for hobby workflows:
@@ -98,6 +116,7 @@ Responsibilities:
 - receive tag events from local bridge
 - expose current figure state to Blueprints/C++
 - broadcast events when figure changes
+- resolve a scanned figure ID into a local hero asset
 
 ### Suggested events
 - `OnFigureDetected(FString FigureId)`
