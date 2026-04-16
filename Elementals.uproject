@@ -1,0 +1,13 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.4",
+  "Category": "Games",
+  "Description": "Elementals, a UE5 toy-to-life inspired elemental action prototype.",
+  "Modules": [
+    {
+      "Name": "Elementals",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
